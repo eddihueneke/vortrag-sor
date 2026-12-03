@@ -82,6 +82,7 @@ a{color:#000000}a:hover{color:#6b6b6b}
 }
 .video-embed{margin-top:2.6rem;position:relative;padding-top:56.25%;background:#f6f6f4;border:1px solid #dcdcdc}
 .video-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.video-embed.vertical{padding-top:0;aspect-ratio:9/16;width:min(100%,340px);margin-inline:auto}
 html{scroll-behavior:smooth}
 </style>
 </head>
@@ -104,8 +105,18 @@ html{scroll-behavior:smooth}
     <p class="inline-info">Keynote · Impuls + Workshop · Online-Impuls</p>
     <p style="margin:.6rem 0 0;font-size:.92rem"><a href="the-sound-of-resilience-eddi-hueneke.pdf" download style="color:#000">Kurzinfo als PDF herunterladen</a></p>
 
-    <div class="video-embed"><iframe src="https://player.vimeo.com/video/1244665068?h=fc45a94e1f&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="The Sound of Resilience – Trailer" loading="lazy"></iframe></div>
-    <p class="videonote">In 37 Sekunden: Warum ein Reset aus der Problemhypnose gerade jetzt die Zukunft sichert. Falls das Video nicht startet: <a href="https://vimeo.com/1244665068/fc45a94e1f" target="_blank" rel="noopener" style="color:#6b6b6b">auf Vimeo ansehen</a>.</p>
+    <div class="video-embed" id="sor-video"><iframe src="https://player.vimeo.com/video/1244665068?h=fc45a94e1f&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="The Sound of Resilience – Trailer" loading="lazy"></iframe></div>
+    <p class="videonote">In 37 Sekunden: Warum ein Reset aus der Problemhypnose gerade jetzt die Zukunft sichert. Falls das Video nicht startet: <a id="sor-video-link" href="https://vimeo.com/1244665068/fc45a94e1f" target="_blank" rel="noopener" style="color:#6b6b6b">auf Vimeo ansehen</a>.</p>
+    <script>
+    (function(){
+      if(!window.matchMedia||!matchMedia('(max-width: 620px)').matches)return;
+      var box=document.getElementById('sor-video'),f=box&&box.querySelector('iframe'),l=document.getElementById('sor-video-link');
+      if(!f)return;
+      box.className='video-embed vertical';
+      f.src='https://player.vimeo.com/video/1252518608?h=32289cf31a&badge=0&autopause=0&player_id=0&app_id=58479';
+      if(l)l.href='https://vimeo.com/1252518608/32289cf31a';
+    })();
+    </script>
   </div>
 </div>
 
